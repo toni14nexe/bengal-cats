@@ -1,29 +1,36 @@
-# Application readme
+# House of Cheetah – thehouseofcheetah.com
 
-This template should help get you started developing with Vue 3 in Vite.
+Web stranica uzgajivačnice bengalskih mačaka House of Cheetah (Vrbovec).
+Statički Nuxt 4 + Nuxt UI 4 export (bez servera), za običan shared hosting (Apache) ili Netlify.
 
-## Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Razvoj
 
 ```sh
 npm install
+npm run dev        # lokalni razvoj
+npm run lint
+npm run typecheck
+npm run generate   # statički export u .output/public
 ```
 
-### Compile and Hot-Reload for Development
+## Slike
 
-```sh
-npm run dev
+- Originali su u `_izvorne-slike/` (ne mijenjaju se).
+- `npm run images` iz njih radi `public/images/<ime>.webp` + `<ime>-800.webp`, favicone (iz `public/favicon.svg`) i `public/meta.jpg` (OG slika).
+
+## Galerija
+
+Fotografije idu u `public/gallery/`, a popis u `public/gallery/gallery.json`:
+
+```json
+{ "kittens": ["macic-1.jpg"], "females": ["zenka-1.jpg"], "males": ["muzjak-1.jpg"] }
 ```
 
-### Compile and Minify for Production
+JSON se čita u pregledniku, pa je za novu fotografiju dovoljno uploadati sliku i urediti JSON na serveru – bez novog builda.
+Preporuka: slike prije uploada smanjiti na najviše ~1600 px širine.
 
-```sh
-npm run build
-```
+## Deploy
+
+Sadržaj `.output/public` kopirati u web root. `.htaccess` (Apache) radi https + non-www preusmjerenje,
+zadržava stare URL-ove bez kose crte (`/about`, `/gallery`, `/contact`, `/policy`) i 404 stranicu.
+Domena se mijenja preko `NUXT_PUBLIC_SITE_URL` (zadano `https://thehouseofcheetah.com`).

@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  /* Primary – the gold of the logo ring and lettering (#d3af37 = gold-400). */
+  --color-gold-50: #fbf8ec;
+  --color-gold-100: #f5edcc;
+  --color-gold-200: #ecdb9b;
+  --color-gold-300: #e1c566;
+  --color-gold-400: #d3af37;
+  --color-gold-500: #c29a2a;
+  --color-gold-600: #a67a21;
+  --color-gold-700: #855b1e;
+  --color-gold-800: #6f4a1f;
+  --color-gold-900: #5f3e1f;
+  --color-gold-950: #36200d;
+
+  /* Charcoal – the dark background of the logo and the hero photo. */
+  --color-night: #0e0d0c;
+  --color-coal: #161412;
+  --color-ember: #1f1c19;
+  --color-cream: #f4ede0;
+
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-float-slow: float 12s ease-in-out infinite;
+}
+
+:root {
+  --ui-bg: var(--color-night);
+  --ui-bg-muted: var(--color-coal);
+  --ui-bg-elevated: var(--color-ember);
+  --ui-bg-accented: #2a2622;
+  --ui-text: #eee8dd;
+  --ui-text-toned: #e6dfd3;
+  --ui-text-muted: #c9c1b4;
+  --ui-text-dimmed: #a59c8f;
+  --ui-text-highlighted: var(--color-cream);
+  --ui-text-inverted: var(--color-night);
+  --ui-border: rgba(211, 175, 55, 0.14);
+  --ui-border-muted: rgba(211, 175, 55, 0.08);
+  --ui-border-accented: rgba(211, 175, 55, 0.28);
+  --ui-primary: var(--color-gold-400);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-gold-400) 45%, transparent);
+  color: var(--color-cream);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Gold gradient text with a slow sheen. */
+.text-gold {
+  background: linear-gradient(100deg, #b8902a 0%, #f0d77a 28%, #d3af37 50%, #f6e3a1 70%, #b8902a 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 9s linear infinite;
+}
+
+/* Subtle leopard-rosette pattern (inline SVG) used behind sections. */
+.bg-rosettes {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23d3af37' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M22 30c6-9 19-10 25-2M50 36c2 9-4 17-13 18M30 52c-8 1-14-6-12-13'/%3E%3Cpath d='M92 18c7-5 17-2 19 6M114 32c-1 8-9 13-17 11M88 38c-5-4-5-11 0-15'/%3E%3Cpath d='M70 82c8-7 21-5 25 4M98 94c0 9-9 15-18 13M66 104c-8-2-11-10-7-17'/%3E%3Cpath d='M18 104c5-6 14-6 18 0M38 114c-1 7-8 11-15 9'/%3E%3Cpath d='M118 112c5-5 13-4 15 2M132 124c-2 6-9 9-15 6'/%3E%3C/g%3E%3Cg fill='%23d3af37'%3E%3Ccircle cx='34' cy='40' r='3.5'/%3E%3Ccircle cx='101' cy='29' r='3'/%3E%3Ccircle cx='81' cy='94' r='3.5'/%3E%3Ccircle cx='126' cy='66' r='2.5'/%3E%3Ccircle cx='56' cy='128' r='2.5'/%3E%3Ccircle cx='8' cy='76' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+/* Soft gold glow, used as a decorative blob. */
+.glow-gold {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-gold-400) 32%, transparent), transparent);
+}
+
+/* Fine gold hairline that fades at both ends. */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-gold-400) 60%, transparent), transparent);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes sheen {
+  to {
+    background-position: -220% center;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12) translate3d(1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+/* Reveal-on-scroll via the v-reveal directive (app/plugins/reveal.ts). */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-zoom {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal { transform: translateY(32px); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal-zoom { transform: scale(0.94); }
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image card that lifts and zooms slightly on hover. */
+.img-zoom img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-float-slow,
+  .animate-kenburns,
+  .animate-marquee,
+  .animate-scroll-cue,
+  .text-gold {
+    animation: none;
+  }
+}
+
+/* Long legal text on /policy. */
+.prose-copy {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+.prose-copy h2 {
+  margin-top: 3rem;
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--color-cream);
+}
+.prose-copy h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gold-300);
+}
+.prose-copy p,
+.prose-copy ul {
+  margin-top: 0.75rem;
+}
+.prose-copy ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.prose-copy a {
+  color: var(--color-gold-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
